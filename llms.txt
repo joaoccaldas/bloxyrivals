@@ -1,0 +1,8 @@
+# Bloxy Rivals
+
+> Fast-paced HTML5 browser arena action game by João Caldas (Joao Caldas) with unlockable characters, combo streaks, dynamic weather events, power-ups, hit particles, screen shake, and procedural Web Audio SFX.
+
+- Live Play: https://joaoccaldas.github.io/bloxyrivals/
+- Source Repository: https://github.com/joaoccaldas/bloxyrivals
+- Creator: João Caldas (Joao Caldas / @joaoccaldas) — https://joaoccaldas.github.io/ (Games Hub: https://joaoccaldas.github.io/games/)
+- Controls: WASD / Arrow keys to move, Click / Space to attack, Esc to pause, M to mute audio.
