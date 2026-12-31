@@ -1,8 +1,24 @@
-IyBCbG94eSBSaXZhbHMKCipqQSBtb2Rlcm4sIG1vZHVsYXIgSFRNTDUgY2Fu
-dmFzIGdhbWUqKgoKQnJvd3NlciBnYW1lIHdpdGggY29tcHJlaGVuc2l2ZSBy
-ZWZhY3RvcmluZyBmb3Igc2NhbGFiaWxpdHkgYW5kIG1haW50YWluYWJpbGl0
-eS4gRmVhdHVyaW5nIGR5bmFtaWMgcGxheWVyIG1vdmVtZW50LCBtdWx0aXBs
-ZSBjaGFyYWN0ZXJzLCBib3NzIGJhdHRsZXMsIGFuZCByZXNwb25zaXZlIGRl
-c2lnbi4KCiMjIFN0YXR1cwpDb21wbGV0ZS4gQnVpbHQgYXMgYSBicm93c2Vy
-IGdhbWluZyBleHBlcmltZW50LgoKKiJCdWlsdCBieSBKbcOjbyBDYWxkYXMg
-fCBqb2FvY2NhbGRhc0BnbWFpbC5jb20iKio=
+# Bloxy Rivals
+
+Fast-paced HTML5 browser arena action game by **João Caldas (Joao Caldas)**.
+
+**Play live:** [https://joaoccaldas.github.io/bloxyrivals/](https://joaoccaldas.github.io/bloxyrivals/)  
+**More 3D Games & Worlds:** [https://joaoccaldas.github.io/](https://joaoccaldas.github.io/)
+
+## Features
+
+- Playable roster of unlockable characters (Bear, Fire, Robot, Chef, Kraco, Skory, Magic, Jo)
+- Combo multipliers, power-ups, medal progression, and dynamic weather events
+- Tactile arcade combat: procedural Web Audio synth SFX (`M` to mute), hit-burst particles, and screen shake
+- Instant keyboard skip (`Space` / `Enter` / `Escape`) on intro
+
+## Controls
+
+- Move: `WASD` / Arrow keys
+- Attack: Click / Space
+- Pause: `Esc`
+- Toggle Audio: `M`
+
+## Author
+
+Built by **João Caldas** ([joaoccaldas.github.io](https://joaoccaldas.github.io/) · [GitHub](https://github.com/joaoccaldas)).

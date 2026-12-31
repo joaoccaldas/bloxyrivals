@@ -258,27 +258,27 @@ export class ShopSystem {
       {
         id: 'speed_boost_pack',
         title: 'Speed Boost Pack',
-        image: '../assets/buttons/shop.png',
+        image: 'public/assets/buttons/shop.png',
         price: 200,
         description: 'Get 3 Speed Boost PowerUps'
       },      {
         id: 'shield_pack',
         title: 'Shield Pack',
-        image: '../assets/buttons/shop.png',
+        image: 'public/assets/buttons/shop.png',
         price: 250,
         description: 'Get 2 Shield PowerUps'
       },
       {
         id: 'coin_doubler',
         title: 'Coin Doubler',
-        image: '../assets/buttons/shop.png',
+        image: 'public/assets/buttons/shop.png',
         price: 500,
         description: 'Double coin rewards for 3 games'
       },
       {
         id: 'starter_bundle',
         title: 'Starter Bundle',
-        image: '../assets/buttons/shop.png',
+        image: 'public/assets/buttons/shop.png',
         price: 400,
         description: 'Get 2 Speed Boosts, 1 Shield, and 1 Coin Doubler'
       }

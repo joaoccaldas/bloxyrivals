@@ -56,7 +56,7 @@ export class Rivals {
       type: 'home'
     };    // Background image with better error handling
     this.backgroundImage = new Image();
-    this.backgroundImage.src = 'assets/Scene/background_rivals.jpg';
+    this.backgroundImage.src = 'public/assets/Scene/landingpage.png';
     this.backgroundImage.onload = () => {
       console.log('✅ Rivals background image loaded successfully');
     };
@@ -68,7 +68,7 @@ export class Rivals {
 
     // Grass terrain image for character preview
     this.grassTerrainImage = new Image();
-    this.grassTerrainImage.src = 'assets/Scene/scene1.png';
+    this.grassTerrainImage.src = 'public/assets/Scene/scene1.png';
     this.grassTerrainImage.onload = () => {
       console.log('✅ Grass terrain image loaded successfully');
     };

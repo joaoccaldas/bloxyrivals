@@ -21,6 +21,7 @@ import { BattleStatUI } from '../ui/battleStatUI.js'; // Import BattleStatUI for
 // NEW IMPROVEMENT SYSTEMS
 import { ComboSystem } from '../systems/comboSystem.js';
 import { MapEventsSystem } from '../systems/mapEventsSystem.js';
+import { ArcadeAudio } from '../systems/ArcadeAudio.js';
 
 export class Game {
   constructor(canvasId, selectedCharacterId = 0, pauseCallback = () => {}, gameOverCallback = () => {}) {
@@ -99,6 +100,9 @@ export class Game {
     // NEW IMPROVEMENT SYSTEMS
     this.comboSystem = new ComboSystem(this);
     this.mapEventsSystem = new MapEventsSystem(this);
+    this.audio = new ArcadeAudio();
+    this.screenShake = 0;
+    this.hitParticles = [];
     
     // NEW FUN FEATURES SYSTEMS
     this.achievementSystem = null; // Will be imported and initialized later
@@ -347,22 +351,36 @@ export class Game {
     }
   }
 
+  _spawnHitParticles(x, y, color = '#fbbf24', count = 8) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = 70 + Math.random() * 140;
+      this.hitParticles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 0.25 + Math.random() * 0.2,
+        maxLife: 0.45,
+        size: 3 + Math.random() * 4,
+        color
+      });
+    }
+  }
+
   onMobDamaged(mob, damage, x, y) {
-    this.damageNumbers.push(new DamageNumber(x, y - 10, damage, '#ff0000'));
+    const isCrit = damage >= 30;
+    this.damageNumbers.push(new DamageNumber(x, y - 10, damage, isCrit ? '#facc15' : '#ff4d4f'));
+    this.screenShake = Math.min(12, this.screenShake + (isCrit ? 6 : 3));
+    this._spawnHitParticles(x, y, isCrit ? '#facc15' : '#fb923c', isCrit ? 12 : 6);
+    if (this.audio) this.audio.playHit(isCrit);
     
-    // Update ranking stats for damage dealt by player (assuming player attack calls this)
-    // This needs to be more specific if mobs can damage each other and trigger this.
-    // For now, assume this is player-inflicted damage.
-    if (this.rankingSystem && this.rankingSystem.currentSession) {
-        // This is damage *dealt by player*. The control system should pass who dealt damage.
-        // For now, let's assume player is the source of damage in this context.
-        // this.rankingSystem.updateStats({ damageDealt: this.rankingSystem.currentSession.stats.damageDealt + damage });
-        // This is better handled in controls.js where the source of damage is clear.
-    }    // Check if the mob was killed by this damage
+    // Check if the mob was killed by this damage
     if (mob.health <= 0) {
-      console.log('🔥 Mob killed!');
-      let basePoints = mob.points || 100; // Use points from mob config, fallback to 100
-        // Register kill with combo system first (it handles multipliers)
+      let basePoints = mob.points || 100;
+      this.screenShake = Math.min(16, this.screenShake + 8);
+      this._spawnHitParticles(x, y, '#38bdf8', 18);
+      if (this.audio) this.audio.playKill(this.comboSystem?.combo || 1);
+      // Register kill with combo system first (it handles multipliers)
       if (this.comboSystem) {
         this.comboSystem.registerKill(mob, { x, y });
       }
@@ -391,6 +409,9 @@ export class Game {
   _handleKeyDown(e) {
     if (e.key === 'Escape' && this.state === 'playing') {
       this.pause();
+    }
+    if ((e.key === 'm' || e.key === 'M') && this.audio) {
+      this.audio.toggleMute();
     }
     
     // Handle new systems key inputs
@@ -622,17 +643,29 @@ export class Game {
       }
     }
 
-    if (this.player.health < this.prevHealth) this.damageFlash = 200;
+    if (this.player.health < this.prevHealth) {
+      this.damageFlash = 200;
+      this.screenShake = Math.min(14, this.screenShake + 7);
+      if (this.audio) this.audio.playHurt();
+    }
     this.prevHealth = this.player.health;
 
     // Update controls with current mobs array BEFORE controls update
     this.controls.mobs = this.mobs;
     
     this.controls.update(); // This is where player attacks happen
-    
-    // DEBUG: Log player direction before update
-    if (this.player.dx !== 0 || this.player.dy !== 0) {
-      console.log(`🎮 Game Loop: About to call player.update() with dx=${this.player.dx}, dy=${this.player.dy}, delta=${delta}`);
+
+    // Update combat juice (screen shake + hit particles)
+    if (this.screenShake > 0) this.screenShake = Math.max(0, this.screenShake - delta * 0.045);
+    const dtSec = delta / 1000;
+    for (let i = this.hitParticles.length - 1; i >= 0; i--) {
+      const p = this.hitParticles[i];
+      p.x += p.vx * dtSec;
+      p.y += p.vy * dtSec;
+      p.vx *= 0.92;
+      p.vy *= 0.92;
+      p.life -= dtSec;
+      if (p.life <= 0) this.hitParticles.splice(i, 1);
     }
     
     this.player.update(delta, this.world);
@@ -722,8 +755,21 @@ export class Game {
     this.ctx.fillStyle = '#1C7ED6';
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
+    this.ctx.save();
+    if (this.screenShake > 0.2) {
+      const sx = (Math.random() - 0.5) * this.screenShake;
+      const sy = (Math.random() - 0.5) * this.screenShake;
+      this.ctx.translate(sx, sy);
+    }
     this.camera.begin(this.ctx);
     this.world.draw(this.ctx);
+    for (const p of this.hitParticles) {
+      this.ctx.save();
+      this.ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      this.ctx.fillStyle = p.color;
+      this.ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      this.ctx.restore();
+    }
     
     // Draw mobs with error handling
     this.mobs.forEach((mob, index) => {
@@ -748,6 +794,7 @@ export class Game {
     this.weatherSystem.draw(this.ctx, this.camera);
     
     this.camera.end(this.ctx);
+    this.ctx.restore();
     
     this._drawUI(delta);
     requestAnimationFrame(this.loop);
@@ -759,6 +806,8 @@ export class Game {
 
     powerUp.applyEffect(player); 
     player.applyPowerUp(powerUp); 
+    if (this.audio) this.audio.playPowerUp();
+    this._spawnHitParticles(player.x + player.width / 2, player.y + player.height / 2, '#34d399', 14);
 
     if (this.rankingSystem && this.rankingSystem.currentSession) {
       this.rankingSystem.updateStats({ 
@@ -843,13 +892,13 @@ export class Game {
       // Clean up and destroy the game instance
       this.destroy();
       
-      // Trigger a custom event that the landing page can listen for
-      window.dispatchEvent(new CustomEvent('game:exitToMenu'));
+      // Trigger a custom event that the landing page listens for on document
+      document.dispatchEvent(new CustomEvent('game:exitToMenu'));
       console.log('✅ Exit to menu event dispatched successfully');
     } catch (error) {
       console.error('❌ Error during exit to menu:', error);
       // Fallback - try direct navigation
-      window.dispatchEvent(new CustomEvent('game:exitToMenu'));
+      document.dispatchEvent(new CustomEvent('game:exitToMenu'));
     }
   }
 

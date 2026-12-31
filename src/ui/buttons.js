@@ -1,9 +1,9 @@
 // buttons.js - Button asset paths and configurations
 
 export const buttonAssets = {
-  shop: 'assets/buttons/shop.png',
-  rivals: 'assets/buttons/rivals.png',
-  skin: 'assets/buttons/skin.png',
+  shop: 'public/assets/buttons/shop.png',
+  rivals: 'public/assets/buttons/rivals.png',
+  skin: 'public/assets/buttons/skin.png',
   
   /**
    * Draw a button with the given parameters

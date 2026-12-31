@@ -73,26 +73,32 @@ document.addEventListener('DOMContentLoaded', () => {
       showLandingScreen();
     }
   });
-  // Skip button functionality
-  skipButton.addEventListener('click', () => {
+  // Skip button & keyboard instant skip functionality
+  const skipIntro = () => {
     loadingVideo.pause();
     showLandingScreen();
+  };
+  skipButton.addEventListener('click', skipIntro);
+  document.addEventListener('keydown', (e) => {
+    if (!transitionTriggered && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) {
+      skipIntro();
+    }
   });
-    // Failsafe: If something goes wrong, ensure the landing screen appears after a maximum wait time
-  const maxWaitTime = 10000; // 10 seconds maximum wait time
+  // Failsafe: keep intro crisp (3.5s max wait if autoplay is blocked or slow)
+  const maxWaitTime = 3500;
   setTimeout(() => {
     if (!transitionTriggered) {
-      console.warn('⚠️ Maximum wait time exceeded, forcing transition to landing screen');
       showLandingScreen();
-    }  }, maxWaitTime);
+    }
+  }, maxWaitTime);
 
   // Function to handle preloading assets
   function preloadGameAssets() {
     return new Promise((resolve) => {
       // Preload critical images
       const imagesToPreload = [
-        'assets/Scene/landingpage.png',
-        'assets/buttons/shop.png',
+        'public/assets/Scene/landingpage.png',
+        'public/assets/buttons/shop.png',
         'public/assets/player/bear.png',
         'public/assets/player/fire.png',
         'public/assets/player/joao.png',

@@ -1,8 +1,43 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  <title>Bloxy Rivals – Prototype</title>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bloxy Rivals — Browser Arena Action Game by João Caldas</title>
+  <meta name="description" content="Play Bloxy Rivals by João Caldas (Joao Caldas): a fast-paced HTML5 browser arena action game with playable characters, combo multipliers, weather events, power-ups, and boss battles."/>
+  <meta name="author" content="João Caldas (Joao Caldas)"/>
+  <link rel="canonical" href="https://joaoccaldas.github.io/bloxyrivals/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://joaoccaldas.github.io/bloxyrivals/"/>
+  <meta property="og:title" content="Bloxy Rivals — Browser Arena Action Game by João Caldas"/>
+  <meta property="og:description" content="Battle waves of rivals, chain combos, unlock characters, and survive dynamic weather in this HTML5 arena game by João Caldas."/>
+  <meta property="og:image" content="https://joaoccaldas.github.io/bloxyrivals/public/assets/Scene/landingpage.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Bloxy Rivals — Browser Arena Action Game by João Caldas"/>
+  <meta name="twitter:description" content="Play Bloxy Rivals in your browser — arena combat, combos, power-ups, and character unlocks by João Caldas."/>
+  <meta name="twitter:image" content="https://joaoccaldas.github.io/bloxyrivals/public/assets/Scene/landingpage.png"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Bloxy Rivals",
+    "url": "https://joaoccaldas.github.io/bloxyrivals/",
+    "image": "https://joaoccaldas.github.io/bloxyrivals/public/assets/Scene/landingpage.png",
+    "description": "Fast-paced HTML5 browser arena action game with character unlocks, combo streaks, power-ups, dynamic weather, and procedural arcade audio.",
+    "genre": ["Action", "Arena", "Browser Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "@id": "https://joaoccaldas.github.io/#person",
+      "name": "João Caldas",
+      "alternateName": ["Joao Caldas", "joaoccaldas"],
+      "url": "https://joaoccaldas.github.io/"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="public/css/styles.css"/>
   <link rel="stylesheet" href="public/css/confirmation-dialog.css"/>
   <link rel="stylesheet" href="public/css/rivals-button.css"/>
@@ -32,6 +67,9 @@
     </button>
     <button id="btnStart">Play</button>
     <button id="btnGameMode">Game Mode</button>
+    <footer style="position:fixed;bottom:10px;right:14px;z-index:20;font:500 12px/1.4 system-ui,-apple-system,sans-serif;color:rgba(255,255,255,.85);background:rgba(10,16,30,.55);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;">
+      Built by <a href="https://joaoccaldas.github.io/" style="color:#7dd3fc;text-decoration:none;font-weight:600;">João Caldas</a> · <span style="opacity:.75;">Press M to mute</span>
+    </footer>
   </div>
   
   <div id="shopScreen" class="overlay hidden">
@@ -106,7 +144,7 @@
           <div class="item-details">
             <div class="item-title" id="confirmItemName">Item Name</div>
             <div class="item-price">
-              <img class="coin-icon" src="public/assets/buttons/coin.png" alt="Coins"> 
+              <img class="coin-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23f59e0b' stroke='%23fef08a' stroke-width='2'/%3E%3Ctext x='12' y='16' text-anchor='middle' font-size='12' font-weight='bold' fill='%2378350f'%3EC%3C/text%3E%3C/svg%3E" alt="Coins"> 
               <span id="confirmItemPrice">100</span>
             </div>
           </div>
@@ -121,13 +159,5 @@
   </div>
   <script src="public/js/videoLoader.js"></script>
   <script type="module" src="src/ui/landingPage.js"></script>
-  <script>
-    // Global click tracking for debugging
-    document.addEventListener('click', function(e) {
-      console.log('Global click detected on:', e.target.tagName, 
-                  e.target.id || e.target.className || 'unnamed element',
-                  'at position:', e.clientX, e.clientY);
-    });
-  </script>
 </body>
 </html>
